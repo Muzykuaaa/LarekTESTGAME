@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#18271f">
+  <meta name="description" content="От ларька до торговой сети — игра про магазин, деньги, склад и рост бизнеса.">
+  <title>Своё дело — от ларька до сети</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-lockup">
+        <div class="brand-mark"><span></span><span></span><span></span></div>
+        <div><div class="brand-name">своё дело<span>®</span></div><div class="brand-caption">симулятор бизнеса</div></div>
+      </div>
+      <div class="side-label">УПРАВЛЕНИЕ</div>
+      <nav class="main-nav" aria-label="Главная навигация">
+        <button class="nav-link active" data-page="overview"><span class="nav-icon">◫</span>Обзор <span class="nav-dot"></span></button>
+        <button class="nav-link" data-page="catalog"><span class="nav-icon">▦</span>Ассортимент</button>
+        <button class="nav-link" data-page="operations"><span class="nav-icon">↗</span>Операции</button>
+        <button class="nav-link" data-page="automation"><span class="nav-icon">⌘</span>Автоматизация</button>
+        <button class="nav-link" data-page="growth"><span class="nav-icon">⌁</span>Развитие</button>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="side-cash-card">
+        <div class="side-cash-top"><span>Деньги владельца</span><span class="wallet-symbol">↗</span></div>
+        <div class="side-cash-value" id="sidebar-owner-cash">0 ₽</div>
+        <button class="side-cash-action" data-action="withdraw">Забрать прибыль <span>＋</span></button>
+      </div>
+      <div class="sidebar-footer"><span class="status-pip"></span>Сохранение включено <span class="version-tag">v1.0</span></div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="breadcrumb"><span>БИЗНЕС</span><b>/</b><strong id="topbar-section">Обзор</strong></div>
+        <div class="topbar-right">
+          <div class="day-chip"><span class="day-chip-dot"></span><span id="topbar-day">ДЕНЬ 01</span></div>
+          <label class="store-switcher"><span>ТОЧКА</span><select id="store-switcher" aria-label="Выбрать магазин"></select><span class="chevron">⌄</span></label>
+          <div class="top-cash"><span>КАССА СЕТИ</span><strong id="topbar-cash">30 000 ₽</strong></div>
+          <button class="avatar-button" title="Владелец">В</button>
+        </div>
+      </header>
+      <div id="toast-region" class="toast-region" aria-live="polite"></div>
+      <div id="page-content" class="page-content"></div>
+      <footer class="app-footer"><span>СВОЁ ДЕЛО <b>·</b> УЧЁТ ВАШЕГО МАЛЕНЬКОГО БИЗНЕСА</span><span>Данные хранятся на этом устройстве</span></footer>
+    </main>
+  </div>
+  <div id="modal-root"></div>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
